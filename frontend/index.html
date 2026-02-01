@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mental Math Trainer | Quant Interview Prep</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <!-- Config Screen -->
+    <section id="config-screen" class="screen">
+      <header class="screen-header">
+        <h1>Mental Math Trainer</h1>
+        <p class="subtitle">Quant trading interview preparation</p>
+      </header>
+      <form id="config-form" class="config-form">
+        <fieldset>
+          <legend>Operations</legend>
+          <label><input type="checkbox" name="operations" value="addition"> Addition</label>
+          <label><input type="checkbox" name="operations" value="subtraction"> Subtraction</label>
+          <label><input type="checkbox" name="operations" value="multiplication"> Multiplication</label>
+          <label><input type="checkbox" name="operations" value="division"> Division</label>
+        </fieldset>
+        <fieldset>
+          <legend>Options</legend>
+          <label><input type="checkbox" id="decimals"> Include decimals</label>
+          <label><input type="checkbox" id="percentages"> Include percentages</label>
+        </fieldset>
+        <fieldset>
+          <legend>Format</legend>
+          <label><input type="radio" name="format" value="multiple_choice" checked> Multiple choice (4 options)</label>
+          <label><input type="radio" name="format" value="open_answer"> Open answer (typed)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Test settings</legend>
+          <label>
+            Number of questions:
+            <input type="number" id="num-questions" min="5" max="50" value="20">
+          </label>
+          <label>
+            Time limit:
+            <input type="number" id="time-value" min="1" max="360" value="5">
+            <select id="time-unit">
+              <option value="minutes">minutes</option>
+              <option value="seconds">seconds</option>
+            </select>
+          </label>
+        </fieldset>
+        <button type="submit" id="start-btn" class="btn btn-primary">Start Test</button>
+      </form>
+    </section>
+
+    <!-- Test Screen -->
+    <section id="test-screen" class="screen hidden">
+      <header class="test-header">
+        <div class="test-meta">
+          <span id="timer" class="timer">0:00</span>
+          <span id="score" class="score">Score: 0</span>
+          <span id="question-num" class="question-num">Question 1 / 20</span>
+        </div>
+        <button type="button" id="end-test-btn" class="btn btn-secondary btn-sm">End Test</button>
+      </header>
+      <div class="test-body">
+        <div class="question-section">
+          <div id="question-area" class="question-display"></div>
+          <div id="answer-area" class="answer-area"></div>
+          <div class="question-actions">
+            <button type="button" id="prev-btn" class="btn btn-secondary">Previous</button>
+            <button type="button" id="skip-btn" class="btn btn-secondary">Skip</button>
+            <button type="button" id="next-btn" class="btn btn-secondary">Next</button>
+          </div>
+        </div>
+        <aside class="nav-section">
+          <h3>Questions</h3>
+          <div id="nav-panel" class="nav-panel"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- End Screen -->
+    <section id="end-screen" class="screen hidden">
+      <header class="screen-header">
+        <h1>Test Complete</h1>
+      </header>
+      <div class="results-summary">
+        <div class="result-item">
+          <span class="result-label">Final score</span>
+          <span id="final-score" class="result-value">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Accuracy</span>
+          <span id="accuracy" class="result-value">0%</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Avg response time</span>
+          <span id="avg-response-time" class="result-value">0 s</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Correct / Incorrect / Skipped</span>
+          <span id="correct-count" class="result-value">0</span> /
+          <span id="incorrect-count" class="result-value">0</span> /
+          <span id="skipped-count" class="result-value">0</span>
+        </div>
+      </div>
+      <div id="stats-display" class="stats-panel hidden"></div>
+      <div class="end-actions">
+        <button type="button" id="new-test-btn" class="btn btn-primary">New Test</button>
+        <button type="button" id="view-stats-btn" class="btn btn-secondary">View Statistics</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
